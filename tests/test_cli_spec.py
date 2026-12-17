@@ -8,6 +8,9 @@ The spec command provides:
 """
 
 import os
+import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 from typer.testing import CliRunner
@@ -15,7 +18,22 @@ from typer.testing import CliRunner
 from cub.cli import app
 from cub.utils.project import find_project_root
 
-runner = CliRunner()
+
+class _IsolatedCliRunner(CliRunner):
+    """CliRunner with isolated_filesystem() for Typer >=0.29 compatibility."""
+
+    @contextmanager
+    def isolated_filesystem(self) -> Iterator[str]:
+        cwd = os.getcwd()
+        with tempfile.TemporaryDirectory() as td:
+            os.chdir(td)
+            try:
+                yield td
+            finally:
+                os.chdir(cwd)
+
+
+runner = _IsolatedCliRunner()
 
 
 class TestSpecCommandHelp:

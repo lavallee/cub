@@ -138,6 +138,7 @@ def mock_config():
     # Circuit breaker configuration (required by run.py)
     config.circuit_breaker.enabled = False
     config.circuit_breaker.timeout_minutes = 30
+    config.circuit_breaker.activity_timeout_minutes = 15
     # Sync configuration
     config.sync.enabled = False
     config.sync.auto_sync = "never"

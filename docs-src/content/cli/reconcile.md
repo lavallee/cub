@@ -192,6 +192,6 @@ Sessions may be skipped during reconciliation for several reasons:
 
 ## See Also
 
-- [Symbiotic Workflow Guide](../guide/symbiotic-workflow/index.md) - How hooks and forensics work
-- [Ledger Guide](../guide/ledger/index.md) - Understanding the ledger system
+- [Direct Session Tracking](../cookbook/direct-session-tracking.md) - How hooks and session forensics work
+- [cub ledger](ledger.md) - Inspecting the ledger system
 - [Hooks Guide](../guide/hooks/index.md) - Hook configuration and troubleshooting

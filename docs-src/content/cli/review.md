@@ -210,6 +210,6 @@ With `--json`, the full assessment is serialized as structured JSON for use in s
 
 ## See Also
 
-- [Ledger Guide](../guide/ledger/index.md) - How the ledger tracks completed work
-- [Review Workflow](../guide/review/index.md) - Best practices for reviewing implementations
-- [Retrospectives](../guide/retrospectives/index.md) - Generating retros from completed work
+- [cub ledger](ledger.md) - How the ledger tracks completed work
+- [cub verify](verify.md) - Verifying data and artifact integrity
+- [cub retro](retro.md) - Generating retros from completed work

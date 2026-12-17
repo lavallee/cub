@@ -142,6 +142,6 @@ v1.0  →  points to current commit
 
 ## See Also
 
-- [Release Workflow Guide](../guide/releases/index.md) - End-to-end release process
-- [Spec Lifecycle](../guide/specs/lifecycle.md) - How specs move through stages
-- [CHANGELOG Management](../guide/releases/changelog.md) - CHANGELOG conventions
+- [cub retro](retro.md) - Generating retrospectives before release
+- [cub spec](spec.md) - Managing specs across lifecycle stages
+- [Changelog](../changelog.md) - Release history and CHANGELOG format

@@ -601,18 +601,20 @@ class TestPlanRunCLI:
         assert "architect" in result.output.lower()
         assert "itemize" in result.output.lower()
 
-    def test_run_command_requires_spec(self) -> None:
+    def test_run_command_requires_spec(
+        self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         """Test that run command requires spec or continue."""
         from typer.testing import CliRunner
 
         from cub.cli import app
 
         runner = CliRunner()
+        monkeypatch.chdir(tmp_path)
 
-        with runner.isolated_filesystem():
-            result = runner.invoke(app, ["plan", "run"])
-            assert result.exit_code == 1
-            assert "no spec provided" in result.output.lower()
+        result = runner.invoke(app, ["plan", "run"])
+        assert result.exit_code == 1
+        assert "no spec provided" in result.output.lower()
 
     def test_run_command_with_spec(
         self, project_with_spec: tuple[Path, Path]
