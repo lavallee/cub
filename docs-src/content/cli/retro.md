@@ -176,6 +176,6 @@ Completed the authentication feature across 8 tasks in 3 sessions...
 
 ## See Also
 
-- [Retrospectives Guide](../guide/retrospectives/index.md) - Running effective retrospectives
-- [Ledger Guide](../guide/ledger/index.md) - Understanding the task completion ledger
-- [Release Workflow](../guide/releases/index.md) - End-to-end release process
+- [cub learn](learn.md) - Extracting patterns and guardrails from completed work
+- [cub ledger](ledger.md) - Inspecting the task completion ledger
+- [cub release](release.md) - Marking plans and specs as released

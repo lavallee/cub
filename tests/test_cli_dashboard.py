@@ -7,6 +7,10 @@ The dashboard command provides:
 - Project root discovery and validation
 """
 
+import os
+import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -16,7 +20,22 @@ from typer.testing import CliRunner
 from cub.cli import app
 from cub.core.tasks.models import Task
 
-runner = CliRunner()
+
+class _IsolatedCliRunner(CliRunner):
+    """CliRunner with isolated_filesystem() for Typer >=0.29 compatibility."""
+
+    @contextmanager
+    def isolated_filesystem(self) -> Iterator[str]:
+        cwd = os.getcwd()
+        with tempfile.TemporaryDirectory() as td:
+            os.chdir(td)
+            try:
+                yield td
+            finally:
+                os.chdir(cwd)
+
+
+runner = _IsolatedCliRunner()
 
 
 class MockTaskBackend:

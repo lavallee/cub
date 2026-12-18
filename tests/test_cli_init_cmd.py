@@ -475,9 +475,9 @@ class TestInitProject:
 
     def test_init_project_nonexistent_dir_exits(self, tmp_path: Path) -> None:
         """Test that init_project exits for nonexistent directory."""
-        from click.exceptions import Exit
+        import typer
 
-        with pytest.raises(Exit):
+        with pytest.raises(typer.Exit):
             init_project(tmp_path / "does-not-exist")
 
     def test_init_project_writes_explicit_backend_to_config(self, tmp_path: Path) -> None:

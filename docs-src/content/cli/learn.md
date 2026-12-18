@@ -137,6 +137,6 @@ Recommendations:
 
 ## See Also
 
-- [Ledger Guide](../guide/ledger/index.md) - Understanding the task completion ledger
-- [Guardrails Guide](../guide/guardrails/index.md) - Managing institutional memory
-- [Retrospectives](../guide/retrospectives/index.md) - Post-completion analysis workflows
+- [cub ledger](ledger.md) - Inspecting the task completion ledger
+- [Configuration Reference](../guide/configuration/reference.md) - Guardrails and institutional memory settings
+- [cub retro](retro.md) - Generating post-completion retrospectives

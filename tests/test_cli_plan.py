@@ -7,11 +7,31 @@ The plan command provides a three-phase workflow:
 - itemize: Break down into actionable tasks
 """
 
+import os
+import tempfile
+from collections.abc import Iterator
+from contextlib import contextmanager
+
 from typer.testing import CliRunner
 
 from cub.cli import app
 
-runner = CliRunner()
+
+class _IsolatedCliRunner(CliRunner):
+    """CliRunner with isolated_filesystem() for Typer >=0.29 compatibility."""
+
+    @contextmanager
+    def isolated_filesystem(self) -> Iterator[str]:
+        cwd = os.getcwd()
+        with tempfile.TemporaryDirectory() as td:
+            os.chdir(td)
+            try:
+                yield td
+            finally:
+                os.chdir(cwd)
+
+
+runner = _IsolatedCliRunner()
 
 
 class TestPlanCommandStructure:

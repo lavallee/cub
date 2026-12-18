@@ -209,6 +209,6 @@ Found 1 info message(s)
 
 ## See Also
 
-- [Data Integrity Guide](../guide/data-integrity/index.md) - Understanding cub data structures
-- [Ledger Guide](../guide/ledger/index.md) - How the ledger works
+- [cub doctor](doctor.md) - Diagnosing project health and setup issues
+- [cub ledger](ledger.md) - Inspecting the task completion ledger
 - [Troubleshooting](../troubleshooting/index.md) - Common issues and solutions
