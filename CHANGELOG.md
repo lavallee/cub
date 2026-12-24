@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Documentation
+
+- README has a Credits section naming the projects whose ideas cub uses, and what came from each.
+
 ## [0.29.3] - 2026-11-16
 
 ### Added
