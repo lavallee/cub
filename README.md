@@ -415,6 +415,21 @@ For contributors and agents exploring the codebase:
 | `src/cub/core/circuit_breaker.py` | Stagnation detection for the run loop |
 | `src/cub/core/instructions.py` | Instruction file generation |
 
+## Credits
+
+Cub's loop is the [Ralph Wiggum technique](https://ghuntley.com/ralph/) by [Geoffrey Huntley](https://github.com/ghuntley): run a
+coding agent again and again on one clear task. Cub adds task selection, budgets and a ledger around it.
+
+- **The code map** follows [Aider](https://github.com/Aider-AI/aider)'s repo map (Apache-2.0): tree-sitter symbols, ranked by
+  PageRank over who refers to whom.
+- **The guardrails file**, lessons that outlive a context window, follows [ralph](https://github.com/iannuttall/ralph) by Ian Nuttall.
+- **Task interviews** follow [Flow-Next](https://github.com/gmickel/flow-next) by Gordon Mickel (MIT).
+- **The dashboard's board layout** was inspired by BloopAI's [Vibe Kanban](https://github.com/BloopAI/vibe-kanban) (Apache-2.0).
+- **The planning pipeline** draws on the shaping stage of Basecamp's [Shape Up](https://basecamp.com/shapeup).
+
+The ideas are theirs. The code here is Cub's own, except that the ranking heuristics in `src/cub/core/map/code_intel.py` stay close to
+Aider's.
+
 ## License
 
 MIT
